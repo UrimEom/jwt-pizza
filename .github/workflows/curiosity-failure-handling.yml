@@ -1,0 +1,61 @@
+name: Curiosity - Failure Handling
+
+run-name: "Curiosity experiment - tests ${{ inputs.test_result }}"
+
+on:
+  workflow_dispatch:
+    inputs:
+      test_result:
+        description: "Should the simulated test pass or fail?"
+        required: true
+        default: fail
+        type: choice
+        options:
+          - fail
+          - pass
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Controlled test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Produce the selected test result
+        env:
+          TEST_RESULT: ${{ inputs.test_result }}
+        run: |
+          echo "Selected test result: $TEST_RESULT"
+          if [ "$TEST_RESULT" = "fail" ]; then
+            echo "Intentional failure for the curiosity experiment"
+            exit 1
+          fi
+          echo "Controlled test passed"
+
+      - name: Check whether a later step runs
+        run: echo "The step after the test ran"
+
+  deploy_independent:
+    name: Simulated deploy - independent
+    runs-on: ubuntu-latest
+    steps:
+      - name: Simulate deployment
+        run: echo "SIMULATED DEPLOYMENT - no test dependency"
+
+  deploy_requires_success:
+    name: Simulated deploy - needs test
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Simulate deployment
+        run: echo "SIMULATED DEPLOYMENT - test dependency succeeded"
+
+  deploy_always:
+    name: Simulated deploy - always
+    needs: test
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Simulate deployment
+        run: echo "SIMULATED DEPLOYMENT - always condition"

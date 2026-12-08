@@ -73,7 +73,7 @@ Additional hardening: Updated DELETE /api/franchise/:franchiseId to require auth
 
 ### Peer 2: Kirk McMasters
 
-### Self Attack 1 -- Modify price
+#### Self Attack 1 -- Modify price
 
 | Item           | Result                                                                                                                                                                                                                                                    |
 | -------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -85,7 +85,7 @@ Additional hardening: Updated DELETE /api/franchise/:franchiseId to require auth
 | Images         | ![Modified price order](images/selfPriceModify.png)                                                                                                                                                                                                              |
 | Corrections    | Added backend verification of prices. The server now throws an error if the price does not match the menu.                                                                                                                                                |
 
-### Self Attack 2 -- Login with default admin
+#### Self Attack 2 -- Login with default admin
 
 | Item           | Result                                                                                                                                                                                         |
 | -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -97,7 +97,7 @@ Additional hardening: Updated DELETE /api/franchise/:franchiseId to require auth
 | Images         | ![Default admin login](images/selfAdminLogin.png)                                                                                                                                                     |
 | Corrections    | Cleared the database, pushed the backend again, and reseeded the database so only the new admin exists.                                                                                        |
 
-### Self Attack 3 -- Login with no password
+#### Self Attack 3 -- Login with no password
 
 | Item           | Result                                                                                                                                                                                          |
 | -------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -109,7 +109,7 @@ Additional hardening: Updated DELETE /api/franchise/:franchiseId to require auth
 | Images         | ![No password request](images/selfNoPassword.png)                                                                                                                                                      |
 | Corrections    | Added backend validation that a password is included in the request. It now returns an error if it is missing.                                                                                  |
 
-### Self Attack 4 -- Login response time reveals account existence
+#### Self Attack 4 -- Login response time reveals account existence
 
 | Item           | Result                                                                                                                                                      |
 | -------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -121,7 +121,7 @@ Additional hardening: Updated DELETE /api/franchise/:franchiseId to require auth
 | Images         | ![Login timing](images/selfLoginTiming.png)                                                                                                                        |
 | Corrections    | Added a fake hash comparison for unknown emails so the response times are nearly identical.                                                                 |
 
-### Self Attack 5 -- CI pipeline artifact reveals secrets
+#### Self Attack 5 -- CI pipeline artifact reveals secrets
 
 | Item           | Result                                                                                                                            |
 | -------------- | --------------------------------------------------------------------------------------------------------------------------------- |
@@ -131,7 +131,7 @@ Additional hardening: Updated DELETE /api/franchise/:franchiseId to require auth
 | Severity       | 2                                                                                                                                 |
 | Description    | The CI pipeline generated an artifact containing `config.js` with all of my secrets, which gave access to the key stored in it. |
 | Images         | ![CI artifact](images/selfCiArtifact.png)                                                                                                |
-| Corrections    | Cleared out the existing Actions runs and updated the pipeline so it no longer generates that artifact.  
+| Corrections | Cleared out the existing Actions runs and updated the pipeline so it no longer generates that artifact. |
 
 ## Peer Attacks
 
@@ -199,7 +199,7 @@ Additional hardening: Updated DELETE /api/franchise/:franchiseId to require auth
 
 ### Peer 2 attacks on Peer 1
 
-### Peer Attack 1 -- API docs expose infrastructure details
+#### Peer Attack 1 -- API docs expose infrastructure details
 
 | Item           | Result                                                                                                                                                                                                                                                                                                   |
 | -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -209,10 +209,9 @@ Additional hardening: Updated DELETE /api/franchise/:franchiseId to require auth
 | Severity       | 1                                                                                                                                                                                                                                                                                                        |
 | Description    | The public `/api/docs` endpoint on `pizza-service.urim329.click` shows the factory link and database connection info, including the RDS endpoint. I tried to connect to the RDS endpoint over TCP and was denied, so the database was not reachable. The page still discloses configuration details. |
 | Images         | ![API docs exposing DB info](images/docsExposure.png)                                                                                                                                                                                                                                                           |
-| Corrections    | Recommended: remove the factory and database details from the docs output. Keep the database private (this already blocked my TCP connection). > Removed the factory URL and database host from the public /api/docs response. After deployment, I retested the endpoint and confirmed that it no longer returned the config object.  
-                                                                                                                                                         |
+| Corrections | Removed the factory URL and database host from the public /api/docs response. After deployment, retested the endpoint and confirmed that it no longer returned the config object. |
 
-### Peer Attack 2 -- Login with default admin
+#### Peer Attack 2 -- Login with default admin
 
 | Item           | Result                                                                                                                                                                                                                               |
 | -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -224,7 +223,7 @@ Additional hardening: Updated DELETE /api/franchise/:franchiseId to require auth
 | Images         | ![Admin dashboard](images/adminLogin.png)                                                                                                                                                                                                   |
 | Corrections    | Recommended: remove the default admin account or change it to a strong, unique password kept in secrets.                                                                                                                             |
 
-### Peer Attack 3 -- Login with no password
+#### Peer Attack 3 -- Login with no password
 
 | Item           | Result                                                                                                                                                                                              |
 | -------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -236,7 +235,7 @@ Additional hardening: Updated DELETE /api/franchise/:franchiseId to require auth
 | Images         | N/A (unsuccessful)                                                                                                                                                                                  |
 | Corrections    | None needed.                                                                                                                                                                                        |
 
-### Peer Attack 4 -- Login response time reveals account existence
+#### Peer Attack 4 -- Login response time reveals account existence
 
 | Item           | Result                                                                                                                                                                                                                                                                                       |
 | -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -248,7 +247,7 @@ Additional hardening: Updated DELETE /api/franchise/:franchiseId to require auth
 | Images         | ![Burp response times](images/loginTiming.png)                                                                                                                                                                                                                                                      |
 | Corrections    | Recommended: make both paths take the same time, for example by running a dummy password hash comparison when the email is not found.                                                                                                                                                        |
 
-### Peer Attack 5 -- Modify price
+#### Peer Attack 5 -- Modify price
 
 | Item           | Result                                                                                                                                                                                                              |
 | -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

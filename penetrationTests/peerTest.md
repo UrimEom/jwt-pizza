@@ -261,6 +261,8 @@ Additional hardening: Updated DELETE /api/franchise/:franchiseId to require auth
 
 ## Combined Summary of Learnings
 
+Together, we completed five self-attacks and five peer attacks each. Our findings showed the importance of server-side validation, secure configuration, and checking actual responses and saved data. Some requests were correctly rejected, while other tests identified weaknesses involving prices, default administrator credentials, login behavior, and exposed configuration or secrets. We learned that unsuccessful attacks do not prove an application is secure and that corrections should be retested after deployment.
+
 Urim: I learned to use Burp Suite to test authentication, authorization, and input validation. I also learned to check response bodies and saved data, since a status code alone does not always show the full result.
 
 Reviewing the findings helped me improve my service by validating profile names, using parameterized SQL, and protecting franchise deletion. Working with my peer showed me the importance of documenting actual results and retesting fixes after deployment. In the future, a deeper understanding of a website’s code and functionality will help me design more in-depth penetration tests.

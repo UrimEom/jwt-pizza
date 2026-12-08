@@ -182,8 +182,7 @@ Additional hardening: Updated DELETE /api/franchise/:franchiseId to require auth
 | Classification | 1. Broken Access Control |
 | Severity | 0 — Unsuccessful |
 | Description | I captured a GET /api/franchise/3 request while signed in as the franchisee and confirmed that it returned franchise data. In Burp Repeater, I replaced the franchisee's Authorization header with a diner account's token and resent the request. The server returned HTTP 200 with an empty list ([]), so no franchise data was observed in the diner response. |
-| Image 1 | ![Peer Attack 4](images/peer_1_attack_4.png) |
-| Image 2 | ![Peer Attack 4-Franchisee's response](images/peer_1_attack_4_franchisee_response.png) |
+| Images | ![Peer Attack 4](images/peer_1_attack_4.png) ![Peer Attack 4-Franchisee's response](images/peer_1_attack_4_franchisee_response.png) |
 | Corrections | None confirmed or required based on the observed response. The diner did not receive franchise data in this test. |
 
 #### Attack 5: Empty Profile Name

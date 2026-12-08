@@ -266,3 +266,5 @@ Additional hardening: Updated DELETE /api/franchise/:franchiseId to require auth
 Urim: I learned to use Burp Suite to test authentication, authorization, and input validation. I also learned to check response bodies and saved data, since a status code alone does not always show the full result.
 
 Reviewing the findings helped me improve my service by validating profile names, using parameterized SQL, and protecting franchise deletion. Working with my peer showed me the importance of documenting actual results and retesting fixes after deployment. In the future, a deeper understanding of a website’s code and functionality will help me design more in-depth penetration tests.
+
+Kirk: I really enjoyed learning about just how unsecure a frontend is. I didn't realize just how easy it could be to bypass frontend security by modifying requests Burp Proxy was an amazing tool to make malformed requests and do things otherwise prevented from the frontend. I also really enjoyed learning to think outside the box with how I accessed my site. Like with testing you can't just expect the "happy" route, you have to think of outliers and ways people would try to break in.
